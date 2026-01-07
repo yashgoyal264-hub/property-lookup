@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Debit Lookup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="login-container">
+        <div class="login-box">
+            <h1>Property Debit Lookup</h1>
+            <p class="login-subtitle">Sign in with your FabHotels email</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="emailInput">Email</label>
+                    <input
+                        type="email"
+                        id="emailInput"
+                        placeholder="yourname@fabhotels.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="passwordInput">Password</label>
+                    <input
+                        type="password"
+                        id="passwordInput"
+                        placeholder="Enter password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+                <p id="loginError" class="error-msg"></p>
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App (hidden until logged in) -->
+    <div id="appSection" class="container hidden">
+        <!-- Logout Button -->
+        <div class="logout-bar">
+            <span id="userEmail" class="user-email"></span>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <h1>Property Debit Lookup</h1>
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="propertyInput"
+                    placeholder="Enter Property ID"
+                    autocomplete="off"
+                >
+                <button id="searchBtn">Search</button>
+            </div>
+            <p id="errorMsg" class="error-msg"></p>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p>Searching...</p>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results-section hidden">
+            <!-- Header Info -->
+            <div class="property-header">
+                <div class="header-item">
+                    <span class="label">Property ID</span>
+                    <span id="resPropertyId" class="value"></span>
+                </div>
+                <div class="header-item">
+                    <span class="label">Property Name</span>
+                    <span id="resPropertyName" class="value"></span>
+                </div>
+                <div class="header-item">
+                    <span class="label">Debit Month</span>
+                    <span id="resDebitMonth" class="value"></span>
+                </div>
+            </div>
+
+            <!-- Summary Box -->
+            <div class="summary-box">
+                <div class="summary-item">
+                    <span class="summary-label">Total Debit Amount</span>
+                    <span id="resTotalAmount" class="summary-value"></span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Total Entries</span>
+                    <span id="resTotalEntries" class="summary-value"></span>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-container">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Debit Note ID</th>
+                            <th>Issue ID</th>
+                            <th>Sub Issue ID</th>
+                            <th>Debit Date</th>
+                            <th>Debit Amount</th>
+                            <th>Created At</th>
+                            <th>Issue Name</th>
+                            <th>Sub Issue Name</th>
+                            <th>SPOC</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="no-results hidden">
+            <p>No records found for this Property ID</p>
+        </div>
+    </div><!-- end appSection -->
+
+    <script src="app.js"></script>
+</body>
+</html>
