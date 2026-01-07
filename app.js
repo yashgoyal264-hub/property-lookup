@@ -52,14 +52,9 @@ function validateLogin(email, password) {
     const requiredDomain = _d(_0d);
     const requiredPassword = _d(_0p);
 
-    // Check email contains @fabhotels.com
-    if (!email.toLowerCase().includes(requiredDomain.toLowerCase())) {
-        return { valid: false, message: 'Please use your @fabhotels.com email address' };
-    }
-
-    // Check password
-    if (password !== requiredPassword) {
-        return { valid: false, message: 'Invalid password' };
+    // Check email contains @fabhotels.com and password matches
+    if (!email.toLowerCase().includes(requiredDomain.toLowerCase()) || password !== requiredPassword) {
+        return { valid: false, message: 'Invalid creds' };
     }
 
     return { valid: true };
